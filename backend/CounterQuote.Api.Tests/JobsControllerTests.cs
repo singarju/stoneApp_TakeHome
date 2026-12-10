@@ -48,4 +48,28 @@ public class JobsControllerTests : IDisposable
         Assert.Equal("Marble", job.Material);
         Assert.Equal(new DateTime(2026, 1, 2), job.CreatedDate);
     }
+
+    [Fact]
+    public async Task New_job_has_no_drawing_yet()
+    {
+        using AppDbContext db = CreateDb();
+        await new JobsController(db).Create(new Job { CustomerName = "Rivera", Material = "Quartz" });
+
+        using AppDbContext readDb = CreateDb();
+        Assert.Equal("{}", readDb.Jobs.Single().CounterJson);
+    }
+
+    [Fact]
+    public async Task Drawing_is_saved_and_read_back()
+    {
+        using AppDbContext db = CreateDb();
+        db.Jobs.Add(new Job { CustomerName = "Rivera", Material = "Quartz" });
+        db.SaveChanges();
+        int id = db.Jobs.Single().Id;
+
+        await new JobsController(db).Update(id, new Job { CustomerName = "Rivera", Material = "Quartz", CounterJson = "{\"shape\":\"L\"}" });
+
+        using AppDbContext readDb = CreateDb();
+        Assert.Equal("{\"shape\":\"L\"}", readDb.Jobs.Single().CounterJson);
+    }
 }

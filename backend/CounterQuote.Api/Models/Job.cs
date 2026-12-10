@@ -12,4 +12,7 @@ public class Job
     public string Material { get; set; } = "";
 
     public DateTime CreatedDate { get; set; }
+
+    // The drawing as JSON, written and read by the frontend. "{}" means no drawing yet.
+    public string CounterJson { get; set; } = "{}";
 }

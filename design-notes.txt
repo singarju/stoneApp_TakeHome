@@ -1,0 +1,67 @@
+DESIGN NOTES (Step 2)
+Unit: inches. Money: whole US dollars, decimal in code.
+
+COUNTER MODEL
+A counter is one closed polygon.
+  points:   ordered list of {x, y} in inches. Clockwise. Min 3.
+  edges:    one per side i, from point i to point i+1.
+            type: wall | eased | halfBullnose | fullBullnose | ogee
+                  | doubleOgee | mitered
+  corners:  one per point i.
+            type: square | radius | clip
+            radiusIn: 1.5 to 6 (radius only)
+  cutouts:  list of {type, x, y}
+            type: sinkUndermount | sinkDropIn | sinkFarmhouse
+                  | cooktop | faucetHole
+  material: granite | quartz | marble | quartzite | laminate
+  tier:     entry | mid | premium (granite and quartz only)
+Templates build the polygon.
+  Rectangle: width, depth.
+  L: two leg lengths, leg depth.
+  U: two side lengths, back length, leg depth.
+Angles, bumpouts and freehand reuse the same polygon. No new model.
+
+STORAGE
+One new column on Job: CounterJson (text, default "{}").
+One migration. No new tables.
+The API stores the JSON as given and validates shape on the quote call.
+
+PRICE RULES (all rates in one table, each with a source tag)
+1. Area: shoelace formula, sq in / 144, round up to whole sq ft. (S1, S5)
+2. Base: area x installed rate for material and tier. Includes eased
+   edge, one sink cutout, seams. (S1)
+3. Edge: for each side not "wall", length in ft x upcharge per LF.
+   Eased costs 0.
+4. Cutouts: first sink free. Each other cutout at its rate.
+   Faucet holes: first 1 free, extras charged.
+5. Corners: radius and clip corners at flat rates by radius size.
+   Only outside corners for radius. Clip only on inside corners.
+6. Seams: estimate count. Not charged. Warn if a run exceeds slab length.
+7. Minimum: if subtotal is under the minimum, charge the minimum.
+8. Output: list of lines {label, quantity, unit, rate, amount}, subtotal,
+   adjustments, total, warnings.
+
+RATE TABLE (midpoints of researched ranges, USD)
+  Installed per sq ft:
+    granite entry 50, granite mid 80, granite premium 110
+    quartz entry 60, quartz mid 85, quartz premium 125
+    marble 130, quartzite 130, laminate 35
+  Edge upcharge per LF:
+    eased 0, halfBullnose 6, fullBullnose 12, ogee 20,
+    doubleOgee 32, mitered 42
+  Cutouts each:
+    sinkDropIn 100, sinkUndermount 200, sinkFarmhouse 400,
+    cooktop 175, faucetHole 50
+  Corners each:
+    radius 1.5 to 3 in 100, radius 4 to 6 in 175, clip 100
+  Minimum job: 750
+
+OPEN CHOICES
+- Seam count rule: simple estimate from piece length vs slab length.
+- Corner pricing on inside corners with decorative edges: skipped.
+- Tier applies to granite and quartz only.
+
+API
+POST /api/quote  body: counter JSON  returns: quote lines and total.
+Stateless. No database call. Easy to test.
+Job GET and PUT carry the counter JSON for save and load.
