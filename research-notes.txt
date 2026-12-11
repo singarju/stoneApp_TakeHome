@@ -1,0 +1,113 @@
+RESEARCH NOTES (Step 1)
+Date: 2026-12-09. All prices are US ranges, 2026. None are quotes.
+
+SOURCES
+S1 Stonify, how much do countertops cost
+   https://www.stonify.io/resources/industry-knowledge/countertop-cost-overview
+S2 Stonify, how to price add-ons
+   https://www.stonify.io/resources/industry-knowledge/pricing-add-ons
+S3 Stonify, countertop seams
+   https://www.stonify.io/resources/industry-knowledge/seams
+S4 Stonify, kitchen countertop layouts
+   https://www.stonify.io/resources/industry-knowledge/kitchen-countertop-layouts
+S5 Caesarstone, how to measure L and U counters
+   https://www.caesarstoneus.com/?p=42379
+S6 Angi, quartz cost
+   https://angi.com/articles/how-much-do-quartz-countertops-cost.htm
+S7 Fixr, quartz cost
+   https://fixr.com/articles/quartz-countertop-installation
+Source bias: S1 to S4 come from a quoting software vendor. Their numbers
+match the consumer sites (S6, S7) within range. Treat all as ranges.
+
+1. HOW SHOPS CHARGE
+- Shops price per square foot of finished top. (S1)
+- Installed rate usually includes: stone, cutting, polishing, standard
+  edge (eased), seams, templating, delivery, install, one sink cutout,
+  often 1 to 3 faucet holes. (S1)
+- Add-ons are separate lines: edge upgrades, extra cutouts, backsplash,
+  tear-out, plumbing, trips. (S1, S2)
+- Shops set a minimum job charge: $500 to $1,500 or 15 to 25 sq ft. (S1)
+
+2. MEASURING AREA
+- Area is length times depth in inches, divided by 144. (S1, S5)
+- Measure an L or U as rectangles. Count the corner once. (S1, S5)
+- Most shops charge the full rectangle and do not subtract the sink hole. (S1)
+- Round up. (S1, S5)
+
+3. INSTALLED RATE PER SQ FT (material choices for the app)
+   Granite, entry         $40 to $60
+   Granite, mid/premium   $55 to $110
+   Quartz, entry/mid      $50 to $110
+   Quartz, premium        $100 to $150+
+   Marble                 $60 to $250
+   Quartzite              $70 to $200+
+   Laminate               $15 to $60
+   Butcher block          $40 to $100
+   Solid surface          $45 to $100
+   Source: S1. Quartz $50 to $150 also in S6, S7.
+
+4. EDGES (per linear foot, upcharge over eased)
+   Eased, pencil, small bevel   included, or $0 to $8
+   Half bullnose                $0 to $12
+   Full bullnose                $5 to $20
+   Ogee, dupont                 $10 to $30
+   Double ogee                  $20 to $45
+   Mitered                      $25 to $60
+   Laminated buildup            +$10 to $30
+- Charge only exposed edge. Wall edges are not billed. (S2)
+- Decorative profiles on inside corners may add $25 to $75 per corner. (S2)
+
+5. CUTOUTS AND HOLES (each)
+   Drop-in sink          $50 to $150
+   Undermount sink       $100 to $300
+   Double-bowl undermount 1.4 to 1.7 times single
+   Farmhouse             +$150 to $400 over undermount
+   Cooktop               $100 to $250
+   Faucet hole, extra    $25 to $85
+   Outlet or USB in top  $50 to $150
+- One standard sink cutout is often in the base rate. Extra cutouts are
+  charged. (S1, S2)
+
+6. CORNERS
+   Outside radius 1.5 to 3 in   $50 to $150 per corner
+   Outside radius 4 to 6 in     $100 to $250 per corner
+   Angled (not 90 deg) corner   $50 to $150 plus extra waste
+   Clip on inside corner        $50 to $150
+   Source: S2.
+
+7. SEAMS AND SLABS
+- Seams are included in the installed rate. Shops may itemize. (S1, S4)
+- Typical seams: straight run under 10 ft: 0. L: 1 to 2. U: 2 to 3. (S3)
+- Quartz slab, standard: about 120 x 55 in. Jumbo: 126 to 132 x 63 to 65 in.
+  Granite: 110 to 130 x 60 to 75 in. (S3)
+- Anything longer or wider than the slab needs a seam. (S3)
+
+8. WASTE
+- Typical job wastes 15 to 30% of stone bought. Customer pays for the slab. (S1)
+- Simple L: 10 to 20% waste. Angled or curved piece: 30 to 40%.
+  Multi-angle jobs run 1.3 to 1.6 times a square-foot-only estimate. (S2)
+
+9. OUT OF SCOPE FOR THE APP
+Tear-out, plumbing, templating fee, trip charge, rush fee, sealing, tax.
+Backsplash: optional, $15 to $45 per LF for a 4 in splash (S2).
+
+DECISIONS THESE NOTES SUPPORT (for Step 2)
+D1. Base price = rounded-up area in sq ft x installed rate by material.
+    The rate includes standard edge, 1 sink cutout, seams.
+D2. Edge: bill only exposed sides, per LF, upcharge over eased.
+D3. Cutouts: first sink free. Charge extras by type.
+D4. Corners: charge radius and clip corners per corner.
+D5. Seams: show an estimated count. Do not charge. Warn when a run
+    exceeds slab size.
+D6. Waste: no separate line. It sits inside the installed rate. Add a
+    waste factor only if angled legs get built.
+D7. Minimum charge applies when the total falls below it.
+D8. Use range midpoints. Store each rate with a source note.
+
+QUESTIONS FOR AN INDUSTRY EXPERT
+1. Does your shop charge by finished area or by slabs used?
+2. Is the first sink cutout in your base rate?
+3. Which edge profile is your default and free?
+4. How do you count and price seams on an L or U?
+5. What is your minimum job charge?
+6. How do you price inside corners on decorative edges?

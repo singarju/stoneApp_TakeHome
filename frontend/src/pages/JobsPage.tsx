@@ -8,6 +8,15 @@ export function JobsPage() {
   if (error) return <p className="errors">{error.message}</p>;
   if (!jobs) return <p>Loading…</p>;
 
+  if (jobs.length === 0) {
+    return (
+      <>
+        <h1>Jobs</h1>
+        <p className="card muted">No jobs yet. <Link to="/jobs/new">Start the first one.</Link></p>
+      </>
+    );
+  }
+
   return (
     <>
       <h1>Jobs</h1>

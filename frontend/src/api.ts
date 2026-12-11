@@ -1,11 +1,14 @@
+import type { Counter, Quote } from './counter/types';
+
 export interface Job {
   id: number;
   customerName: string;
   material: string;
   createdDate: string;
+  counterJson: string;
 }
 
-export type NewJob = Pick<Job, 'customerName' | 'material'>;
+export type NewJob = Pick<Job, 'customerName' | 'material' | 'counterJson'>;
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await fetch(path, {
@@ -25,3 +28,4 @@ export const getJobs = () => request<Job[]>('/api/jobs');
 export const getJob = (id: number) => request<Job>(`/api/jobs/${id}`);
 export const createJob = (job: NewJob) => request<Job>('/api/jobs', 'POST', job);
 export const updateJob = (job: Job) => request<Job>(`/api/jobs/${job.id}`, 'PUT', job);
+export const postQuote = (counter: Counter) => request<Quote>('/api/quote', 'POST', counter);
